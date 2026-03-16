@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>CodeMyTrade | Demo Terminal Control</title>
+  <meta name="description" content="CodeMyTrade - Institutional-grade trading infrastructure administration.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230f0f0f'/><path d='M8 12h16M8 16h16M8 20h10' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>">
+</head>
+
+<body>
+
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a class="logo" href="#">
+          <span class="logo-mark">CMT</span>
+          <span class="logo-text">CodeMyTrade</span>
+          <span class="logo-badge">Demo</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="user-card">
+          <div class="user-avatar">AD</div>
+          <div class="user-info">
+            <div class="user-name">System Administrator</div>
+            <div class="user-role">Infrastructure Manager</div>
+          </div>
+        </div>
+
+        <div class="nav-label">Operations</div>
+        <a class="nav-item active" data-page="overview" onclick="navigate('overview')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg></span>
+          Dashboard
+        </a>
+        <a class="nav-item" data-page="trades" id="nav-trades-btn" onclick="navigate('trades')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg></span>
+          Mirroring Cockpit
+        </a>
+        <a class="nav-item" data-page="subscribers" onclick="navigate('subscribers')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg></span>
+          Client Nodes
+        </a>
+
+        <div class="nav-label">Monetization Engine</div>
+        <a class="nav-item" data-page="pricing" onclick="navigate('pricing')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg></span>
+          Advisor Billing Control
+        </a>
+        <a class="nav-item" data-page="tiers" onclick="navigate('tiers')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg></span>
+          Infrastructure Tiers
+        </a>
+
+        <div class="nav-label">Experience Control</div>
+        <a class="nav-item" data-page="client_portal" onclick="navigate('client_portal')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg></span>
+          Client Portal Simulation
+        </a>
+        <a class="nav-item" data-page="branding" onclick="navigate('branding')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg></span>
+          White-Label Config
+        </a>
+
+        <div class="nav-label">Analytics & Safety</div>
+        <a class="nav-item" data-page="reports" onclick="navigate('reports')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg></span>
+          Data Audit
+        </a>
+        <a class="nav-item" data-page="security" onclick="navigate('security')">
+          <span class="nav-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg></span>
+          System Safety
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-toggle">
+          <button class="toggle-btn active" id="btn-manual" onclick="switchSystem('manual')">Master Cockpit</button>
+          <button class="toggle-btn" id="btn-algo" onclick="switchSystem('algo')">Algo System</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="main-content"></main>
+  </div>
+
+  <script>
+    let currentSystem = 'manual';
+    let currentPage = 'overview';
+    let D = null;
+    let manualT = null;
+    let algoT = null;
+    let algoStrat = 'simple';
+    let currentIndex = 'NIFTY';
+    let currentSide = 'BUY';
+
+    const checkSVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await fetchAll();
+      navigate('overview');
+    });
+
+    async function fetchAll() {
+      const [dR, mR, aR] = await Promise.all([
+        fetch(`/api/dashboard/${currentSystem}`).then(r => r.json()),
+        fetch('/api/manual/tiers').then(r => r.json()),
+        fetch('/api/algo/tiers').then(r => r.json()),
+      ]);
+      D = dR.data;
+      manualT = mR.data;
+      algoT = aR.data;
+    }
+
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+
+      // Update trades navigation label dynamically
+      const tradesNav = document.getElementById('nav-trades-btn');
+      if (tradesNav) {
+        const span = tradesNav.querySelector('.nav-icon');
+        tradesNav.innerHTML = `<span class="nav-icon">${span.innerHTML}</span> ${currentSystem === 'manual' ? 'Mirroring Cockpit' : 'Execution Logs'}`;
+      }
+
+      const m = document.getElementById('main-content');
+      m.style.opacity = '0';
+      m.style.transform = 'translateY(6px)';
+      setTimeout(() => {
+        m.innerHTML = pages[page] ? pages[page]() : pages.overview();
+        m.style.transition = 'all .35s cubic-bezier(0,0,.2,1)';
+        m.style.opacity = '1';
+        m.style.transform = 'translateY(0)';
+        runCounters();
+        startClock();
+      }, 120);
+    }
+
+    async function switchSystem(sys) {
+      currentSystem = sys;
+      document.getElementById('btn-manual').classList.toggle('active', sys === 'manual');
+      document.getElementById('btn-algo').classList.toggle('active', sys === 'algo');
+      const res = await fetch(`/api/dashboard/${sys}`).then(r => r.json());
+      D = res.data;
+      // If we are currently on the trades page, re-rendering it will handle the system switch
+      navigate(currentPage);
+    }
+
+    async function transmitOrder() {
+      const symbol = document.getElementById('order-symbol').value;
+      const qty = document.getElementById('order-qty').value;
+      const type = document.getElementById('order-type').value;
+      const btn = document.querySelector('.transmit-btn');
+      const originalText = btn.textContent;
+
+      btn.textContent = 'TRANSMITTING TO NODES...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+      try {
+        const res = await fetch('/api/transmit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ symbol, side: currentSide, qty, type, system: currentSystem })
+        }).then(r => r.json());
+
+        if (res.success) {
+          const toast = document.createElement('div');
+          toast.style = 'position:fixed;bottom:32px;right:32px;background:var(--black);color:#fff;padding:16px 24px;border-radius:var(--r);z-index:9999;box-shadow:0 12px 32px rgba(0,0,0,.3);font-family:var(--font-mono);font-size:12px;display:flex;flex-direction:column;gap:4px';
+          toast.innerHTML = `<div style="color:var(--green);font-weight:800">EXECUTION SUCCESSFUL</div><div>${res.message}</div><div style="opacity:.6">TXN: ${res.txnId}</div>`;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 5000);
+        }
+      } catch (e) {
+        alert('Mirroring Failed. Verify server connectivity.');
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+    }
+
+    const F = n => '₹' + Number(n).toLocaleString('en-IN');
+
+    function startClock() {
+      const el = document.getElementById('hdr-clock');
+      if (!el) return;
+      const tick = () => {
+        const now = new Date();
+        const t = now.toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' });
+        const d = now.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
+        if (el) el.textContent = `${d} | ${t} IST`;
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function runCounters() {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const isFloat = el.dataset.float === 'true';
+        const dur = 1000, start = performance.now();
+        const step = ts => {
+          const p = Math.min((ts - start) / dur, 1);
+          const ease = 1 - Math.pow(1 - p, 4);
+          const val = ease * target;
+          el.textContent = prefix + (isFloat ? val.toFixed(2) : Math.round(val).toLocaleString('en-IN')) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    }
+
+    const pages = {};
+
+    // DASHBOARD OVERVIEW
+    pages.overview = () => {
+      const d = D;
+      const circ = 2 * Math.PI * 60;
+      const fill = d.seats.utilizationPct / 100;
+      return `<div class="page-enter">
+    <div class="dash-header"><div class="header-row">
+      <div>
+        <h1>Infrastructure Performance Dashboard.</h1>
+        <p>${d.infrastructure.description}</p>
+      </div>
+      <div class="header-actions">
+        <div class="header-clock" id="hdr-clock">Loading...</div>
+        <div class="live-badge"><div class="live-dot"></div> OPERATIONAL</div>
+      </div>
+    </div></div>
+
+    <div class="stats-grid">
+      <div class="stat-card stagger">
+        <div class="stat-label">Active Node Clusters</div>
+        <div class="stat-value" data-count="${d.subscribers.active}">${d.subscribers.active}</div>
+        <div class="stat-footer"><span class="stat-change stat-neutral">${d.subscribers.total} Provisioned</span></div>
+      </div>
+      <div class="stat-card stagger">
+        <div class="stat-label">Execution Fidelity</div>
+        <div class="stat-value"><span data-count="${d.todayMetrics.executionRate}" data-float="true" data-suffix="%">${d.todayMetrics.executionRate}%</span></div>
+        <div class="stat-footer"><span class="stat-sub">Target Benchmark: 98.00%</span></div>
+      </div>
+      <div class="stat-card stagger">
+        <div class="stat-label">System Latency</div>
+        <div class="stat-value">${d.infrastructure.latency}</div>
+        <div class="stat-footer"><span class="stat-change stat-neutral">Direct TCP Bridge</span></div>
+      </div>
+      <div class="stat-card stagger">
+        <div class="stat-label">Managed Portfolio Value</div>
+        <div class="stat-value" data-count="${d.subscribers.totalRevenueManaged / 100000}" data-suffix="L" data-float="true">₹${d.subscribers.totalRevenueManaged / 100000}L</div>
+        <div class="stat-footer"><span class="stat-sub">Aggregated Cumulative AUM</span></div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div class="card stagger">
+        <div class="card-header"><span class="card-title">Institutional Transaction Stream</span><span class="card-badge">Real-time Feed</span></div>
+        <table class="trade-table"><thead><tr><th>Order ID</th><th>Instrument</th><th>Action</th><th>Qty</th><th>Execution</th><th>Slippage</th><th>Timestamp</th></tr></thead><tbody>
+        ${d.recentTrades.map(t => `<tr>
+          <td><span class="trade-id">${t.id}</span></td>
+          <td><span class="trade-symbol">${t.symbol}</span></td>
+          <td><span class="trade-type ${t.type.toLowerCase()}">${t.type}</span></td>
+          <td><span class="trade-mono">${t.qty}</span></td>
+          <td><span class="trade-mono">${F(t.price)}</span></td>
+          <td><span class="trade-mono" style="color:var(--text-400)">${t.slippage}</span></td>
+          <td><span class="trade-mono" style="color:var(--text-300)">${t.time}</span></td>
+        </tr>`).join('')}
+        </tbody></table>
+      </div>
+
+      <div class="card stagger">
+        <div class="card-header"><span class="card-title">Node Network Capacity</span></div>
+        <div class="card-body">
+          <div class="ring-container">
+            <div class="ring-chart">
+              <svg width="150" height="150" viewBox="0 0 150 150">
+                <circle class="ring-bg" cx="75" cy="75" r="60" stroke-width="8"/>
+                <circle cx="75" cy="75" r="60" stroke="var(--text-900)" stroke-width="8" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - fill)}" fill="none" transform="rotate(-90 75 75)" style="transition:stroke-dashoffset 1s ease"/>
+              </svg>
+              <div class="ring-center"><div class="ring-value" data-count="${d.seats.utilizationPct}" data-suffix="%">${d.seats.utilizationPct}%</div><div class="ring-label">Occupancy</div></div>
+            </div>
+            <div class="legend-grid">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--text-900)"></div>Allocated Portals<span class="legend-val">${d.subscribers.active}</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div>Unallocated Nodes<span class="legend-val">${d.seats.available}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+    };
+
+    // TRADES (Conditional: Mirroring Cockpit or Execution Logs)
+    pages.trades = () => {
+      const d = D;
+      if (currentSystem === 'algo') {
+        return `<div class="page-enter">
+        <div class="dash-header"><div class="header-row">
+          <div><h1>Global Execution Logs.</h1><p>Master audit stream of all high-fidelity order events routed through individual client nodes.</p></div>
+        </div></div>
+        <div class="card stagger">
+          <table class="trade-table"><thead><tr><th>Order Sequence ID</th><th>Instrument Symbol</th><th>Action Type</th><th>Node Quantity</th><th>Avg Fill Price</th><th>Network Slippage</th><th>Timestamp</th></tr></thead><tbody>
+          ${d.recentTrades.map(t => `<tr>
+            <td><span class="trade-id">${t.id}</span></td>
+            <td><span class="trade-symbol">${t.symbol}</span></td>
+            <td><span class="trade-type ${t.type.toLowerCase()}">${t.type}</span></td>
+            <td><span class="trade-mono">${t.qty}</span></td>
+            <td><span class="trade-mono">${F(t.price)}</span></td>
+            <td><span class="trade-mono" style="color:var(--text-400)">${t.slippage}</span></td>
+            <td><span class="trade-mono" style="color:var(--text-300)">${t.time}</span></td>
+          </tr>`).join('')}</tbody></table>
+        </div>
+      </div>`;
+      }
+
+      // ELSE: Mirroring Cockpit for Manual System
+      const spot = currentIndex === 'NIFTY' ? '22,042' : currentIndex === 'BANKNIFTY' ? '47,210' : '72,450';
+      return `<div class="page-enter">
+    <div class="dash-header"><div class="header-row">
+      <div><h1>Mirroring Workstation.</h1><p>Institutional cockpit for strategy building and sub-second order transmission across all subscriber nodes.</p></div>
+    </div></div>
+    
+    <div class="workstation-grid">
+      <div class="option-chain-container stagger">
+        <div class="chain-header">
+          <div class="index-tabs">
+            <button class="index-tab ${currentIndex === 'NIFTY' ? 'active' : ''}" onclick="currentIndex='NIFTY';navigate('trades')">NIFTY</button>
+            <button class="index-tab ${currentIndex === 'BANKNIFTY' ? 'active' : ''}" onclick="currentIndex='BANKNIFTY';navigate('trades')">BANKNIFTY</button>
+            <button class="index-tab ${currentIndex === 'SENSEX' ? 'active' : ''}" onclick="currentIndex='SENSEX';navigate('trades')">SENSEX</button>
+          </div>
+          <div class="header-clock" style="margin:0;font-size:11px">${currentIndex} SPOT: <span style="color:var(--text-900);font-weight:700">${spot}</span></div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="oc-table">
+            <thead>
+              <tr><th colspan="4" style="background:var(--green-bg);color:var(--green)">CALLS</th><th style="background:var(--bg-muted)">STRIKE</th><th colspan="4" style="background:var(--red-bg);color:var(--red)">PUTS</th></tr>
+              <tr><th>OI</th><th>Vol</th><th>% Chg</th><th>LTP</th><th>Price</th><th>LTP</th><th>% Chg</th><th>Vol</th><th>OI</th></tr>
+            </thead>
+            <tbody>
+              ${D.optionChain[currentIndex].map(row => `<tr>
+                <td class="oc-val">${row.ce.oi}</td><td class="oc-val">${row.ce.vol}</td>
+                <td class="oc-val oc-down">${row.ce.change}</td><td class="oc-val" style="font-weight:700">${row.ce.ltp}</td>
+                <td class="oc-strike">${row.strike}</td>
+                <td class="oc-val" style="font-weight:700">${row.pe.ltp}</td><td class="oc-val oc-up">${row.pe.change}</td>
+                <td class="oc-val">${row.pe.vol}</td><td class="oc-val">${row.pe.oi}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="execution-panel stagger">
+        <div class="mirror-badge">Master Terminal Override</div>
+        <div class="exec-title">Manual Dispatch</div>
+        
+        <div class="form-group">
+          <label class="form-label">Active Instrument</label>
+          <input type="text" id="order-symbol" class="form-input" value="${currentIndex} 24 MAR ${D.optionChain[currentIndex][Math.floor(D.optionChain[currentIndex].length / 2)].strike} CE">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Transmission Side</label>
+          <div class="side-toggle">
+            <div class="side-btn buy ${currentSide === 'BUY' ? 'active' : ''}" onclick="currentSide='BUY';navigate('trades')">BUY</div>
+            <div class="side-btn sell ${currentSide === 'SELL' ? 'active' : ''}" onclick="currentSide='SELL';navigate('trades')">SELL</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Total Node Quantity</label>
+          <input type="number" id="order-qty" class="form-input" value="50">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Order Architecture</label>
+          <select id="order-type" class="form-input">
+            <option value="MARKET">Market Mirroring</option>
+            <option value="LIMIT">Limit Mirroring</option>
+            <option value="SL-LIMIT">Stop-Loss Limit</option>
+          </select>
+        </div>
+
+        <button class="transmit-btn" onclick="transmitOrder()">TRANSMIT MASTER ORDER</button>
+        <p style="font-size:11px;color:var(--text-400);margin-top:20px;text-align:center;line-height:1.4">
+          Transmission will mirror across all <b>${D.subscribers.active}</b> active subscriber nodes using dedicated broker-bridge APIs.
+        </p>
+      </div>
+    </div>
+  </div>`;
+    };
+
+    // SUBSCRIBERS
+    pages.subscribers = () => {
+      const subs = [
+        { n: 'INTERNAL-NODE-TX018', e: 'client_A@enterprise.com', s: 'active', c: '#0f0f0f', p: 'Tier-2 Mirroring' },
+        { n: 'INTERNAL-NODE-TX019', e: 'client_B@enterprise.com', s: 'active', c: '#2d6a4f', p: 'Tier-1 Mirroring' },
+        { n: 'INTERNAL-NODE-TX020', e: 'client_C@enterprise.com', s: 'active', c: '#7c3aed', p: 'Professional Algo' },
+        { n: 'INTERNAL-NODE-TX021', e: 'client_D@enterprise.com', s: 'error', c: '#dc2626', p: 'Tier-2 Mirroring' },
+      ];
+      return `<div class="page-enter">
+    <div class="dash-header"><div class="header-row">
+      <div><h1>Client Node Directory.</h1><p>Centralized monitoring of all provisioned execution terminals and client-side linkage status.</p></div>
+    </div></div>
+    <div class="card stagger">
+      <div class="card-header"><span class="card-title">Provisioned Nodes</span><span class="card-badge">${D.subscribers.active} Syncing</span></div>
+      <div class="card-body"><div class="subscriber-list">
+        ${subs.map(s => `<div class="subscriber-item">
+          <div class="subscriber-avatar" style="background:${s.c}">${s.n.split('-')[2].slice(2)}</div>
+          <div class="subscriber-info"><div class="subscriber-name">${s.n}</div><div class="subscriber-email">${s.p} | ${s.e}</div></div>
+          <div class="subscriber-status ${s.s}"></div>
+        </div>`).join('')}
+      </div></div>
+    </div>
+  </div>`;
+    };
+
+    // BILLING CONTROL
+    pages.pricing = () => {
+      const s = D.seats;
+      const r = D.revenue;
+      return `<div class="page-enter">
+    <div class="dash-header"><h1>Monetization Architecture Control.</h1><p>Define independent pricing structures and monitor direct-to-bank settlement streams via Razorpay.</p></div>
+    
+    <div class="content-grid equal">
+      <div class="card stagger">
+        <div class="card-header"><span class="card-title">Economic Model Control</span><span class="card-badge">Direct Settlement</span></div>
+        <div class="card-body">
+          <div class="billing-summary">
+            <div class="billing-row"><span class="billing-label">Payment Gateway Status</span><span class="billing-value" style="color:var(--cyan)">Razorpay Enterprise Integrated</span></div>
+            <div class="billing-row"><span class="billing-label">Merchant Settlement Mode</span><span class="billing-value">Direct-to-Bank (ST-1)</span></div>
+            <div class="billing-row"><span class="billing-label">Platform Service Commission</span><span class="billing-value" style="color:var(--green)">0% (Zero Fee)</span></div>
+            <div class="billing-row"><span class="billing-label">Net Cycle Revenue Generation</span><span class="billing-value" style="font-size:18px">${F(r.currentCycle)}</span></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card stagger">
+        <div class="card-header"><span class="card-title">Advisor-Controlled Seat Pricing</span><span class="card-badge">Dynamic Pricing</span></div>
+        <div class="card-body">
+          <div class="billing-summary">
+            <div class="billing-row"><span class="billing-label">Standard Monthly Seat Fee</span><span class="billing-value">${F(s.seatPriceMonthly)}</span></div>
+            <div class="billing-row"><span class="billing-label">Strategic Quarterly Seat Fee</span><span class="billing-value">${F(s.seatPriceQuarterly)}</span></div>
+          </div>
+          <button class="btn btn-outline" style="width:100%;margin-top:28px;justify-content:center">Update Client-Side Pricing Policy</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+    };
+
+    // TIERS
+    pages.tiers = () => {
+      const isAlgo = currentSystem === 'algo';
+      const tiers = isAlgo ? algoT.tiers : manualT.tiers;
+      let tabs = '';
+      if (isAlgo) {
+        tabs = `<div class="strategy-tabs">${['simple', 'medium', 'complex'].map(s => {
+          const cost = algoT.setupCosts[s].cost;
+          return `<button class="strategy-tab ${algoStrat === s ? 'active' : ''}" onclick="algoStrat='${s}';navigate('tiers')">
+        ${s[0].toUpperCase() + s.slice(1)} Functional Complexity<span class="tab-price">Infrastructure Setup: ${F(cost)}</span>
+      </button>`;
+        }).join('')}</div>`;
+      }
+      return `<div class="page-enter">
+    <div class="dash-header">
+      <h1>Infrastructure Provisioning Tiers.</h1>
+      <p>Technical resource allocation and underlying platform costs for individual execution environments.</p>
+    </div>
+    ${tabs}
+    <div class="tier-grid">
+      ${tiers.map((t, i) => {
+        const p = isAlgo ? t.strategies[algoStrat].perHeadCharge : t.perHeadCharge;
+        const m = isAlgo ? t.strategies[algoStrat].guaranteedMinimumMonthlyPayment : t.guaranteedMinimumMonthlyPayment;
+        return `<div class="tier-card stagger">
+          <div class="tier-name">${t.name} Architecture</div>
+          <div class="tier-seats">${t.maxSeats ? t.maxSeats + ' Capacity Nodes' : 'Enterprise Level Unlimited'}</div>
+          <div class="tier-price">${F(p)} <span>/node/mo</span></div>
+          <div class="tier-divider"></div>
+          <div class="tier-min">Guaranteed Floor: ${F(m)}/mo</div>
+          <div class="tier-rule">${t.billingDescription}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+    };
+
+    // CLIENT PORTAL SIMULATION
+    pages.client_portal = () => {
+      const e = D.endUserView;
+      return `<div class="page-enter">
+    <div class="dash-header"><h1>End-User Portal Simulation.</h1><p>A high-fidelity demonstration of the performance terminal encountered by your direct subscribers.</p></div>
+    <div class="card stagger" style="margin-bottom:24px;background:var(--bg-warm);border-color:var(--border-light)">
+      <div class="card-body" style="display:flex;align-items:center;gap:32px">
+        <div style="flex:1">
+          <div class="stat-label">Subscriber Portfolio Net Unrealized P&L</div>
+          <div class="stat-value" style="color:var(--green);font-size:48px">+${F(e.currentPnl.toFixed(2))}</div>
+          <div class="stat-footer"><span class="stat-change stat-up">+${e.pnlGrowth}% Momentum</span><span class="stat-sub">Aggregated daily performance metric</span></div>
+        </div>
+        <div style="width:1px;height:100px;background:var(--divider)"></div>
+        <div style="width:300px">
+          <div class="stat-label">Next Renewal Event</div>
+          <div style="font-family:var(--font-serif);font-size:24px;color:var(--text-900);margin:8px 0">${e.subscriptionExpires}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+    };
+
+    // BRANDING
+    pages.branding = () => `<div class="page-enter">
+  <div class="dash-header"><h1>Institutional Identity Deployment.</h1><p>Configure institutional-grade white-labeling and secure sub-domain routing architectures.</p></div>
+  <div class="card stagger">
+    <div class="card-body">
+      <div class="billing-summary">
+        <div class="billing-row"><span class="billing-label">Deployment Identity</span><span class="billing-value">Institutional Master Terminal</span></div>
+        <div class="billing-row"><span class="billing-label">Network Entry Point</span><span class="billing-value">terminal.enterprise-sync.com</span></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+    // SECURITY
+    pages.security = () => `<div class="page-enter">
+  <div class="dash-header"><h1>Encryption & System Safety Protocols.</h1><p>Monitoring sub-second security compliance and encrypted credential vaulting performance.</p></div>
+  <div class="card stagger">
+    <div class="card-body">
+      <div class="security-item">${checkSVG}<span class="security-label">Credential Vaulting Policy</span><span class="security-value">AES-256-GCM Enforced</span></div>
+    </div>
+  </div>
+</div>`;
+
+    // REPORTS
+    pages.reports = () => `<div class="page-enter">
+  <div class="dash-header"><h1>Data Auditing Interface.</h1><p>Export authoritative data logs for financial auditing and performance validation cycles.</p></div>
+  <div class="card stagger">
+    <div class="card-body">
+      <div class="report-card"><div class="report-info"><div class="report-name">Cumulative Execution Audit</div></div><button class="btn btn-outline">CSV Export (UTF-8)</button></div>
+    </div>
+  </div>
+</div>`;
+  </script>
+</body>
+
+</html>

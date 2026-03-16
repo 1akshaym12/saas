@@ -1,0 +1,82 @@
+{
+  "systemType": "manual",
+  "description": "Manual Mirroring System — Manual Entry → Auto Execution across all client accounts",
+  "setupCost": 50000,
+  "currency": "INR",
+  
+  "tiers": [
+    {
+      "tierId": 1,
+      "name": "Tier 1 — Starter",
+      "maxSeats": 20,
+      "perHeadCharge": 1000,
+      "billingRule": "strict_fixed",
+      "billingDescription": "Strict Fixed. Full payment required for 20 seats, even if seats are empty.",
+      "minimumBillableSeats": 20,
+      "guaranteedMinimumMonthlyPayment": 20000,
+      "idealFor": "New advisors starting out with a focused client base"
+    },
+    {
+      "tierId": 2,
+      "name": "Tier 2 — Growth",
+      "maxSeats": 50,
+      "perHeadCharge": 800,
+      "billingRule": "strict_fixed",
+      "billingDescription": "Strict Fixed. Full payment required for 50 seats, even if seats are empty.",
+      "minimumBillableSeats": 50,
+      "guaranteedMinimumMonthlyPayment": 40000,
+      "idealFor": "Growing advisors who are scaling their subscriber base"
+    },
+    {
+      "tierId": 3,
+      "name": "Tier 3 — Professional",
+      "maxSeats": 75,
+      "perHeadCharge": 700,
+      "billingRule": "flexible_minimum",
+      "billingDescription": "Flexible Minimum. Minimum billing is for 65 seats. Pays actuals from 66 to 75.",
+      "minimumBillableSeats": 65,
+      "guaranteedMinimumMonthlyPayment": 45500,
+      "idealFor": "Established advisors with a strong track record"
+    },
+    {
+      "tierId": 4,
+      "name": "Tier 4 — Enterprise",
+      "maxSeats": null,
+      "maxSeatsLabel": "100+",
+      "perHeadCharge": 600,
+      "billingRule": "flexible_minimum",
+      "billingDescription": "Flexible Minimum. Minimum billing is for 85 seats. Pays actuals for 86+.",
+      "minimumBillableSeats": 85,
+      "guaranteedMinimumMonthlyPayment": 51000,
+      "idealFor": "Large-scale advisors and RAs managing 100+ subscribers"
+    }
+  ],
+
+  "billingRules": {
+    "strict_fixed": {
+      "description": "Advisor pays for the full tier capacity regardless of how many seats are occupied.",
+      "formula": "monthlyCharge = minimumBillableSeats × perHeadCharge"
+    },
+    "flexible_minimum": {
+      "description": "Advisor pays a guaranteed minimum. If occupied seats exceed the minimum, they pay per actual head.",
+      "formula": "monthlyCharge = max(minimumBillableSeats, actualOccupiedSeats) × perHeadCharge"
+    }
+  },
+
+  "billingCycle": "monthly",
+  "paymentTerms": "Monthly payments are fixed based on the tier minimums. If you exceed the minimum seats, you pay per actual head.",
+  
+  "features": [
+    "Manual trade entry by advisor → instant mirror execution across all client accounts",
+    "White-label website with custom domain",
+    "Direct-to-bank payments (100% revenue to advisor, zero commission)",
+    "Dynamic subscription pricing control",
+    "Master admin panel for subscriber management",
+    "Secure minimum-access credential handling",
+    "Live P&L dashboard for all subscribers",
+    "Comprehensive order tracking & status",
+    "CSV trade document generation & download",
+    "Email trade trigger notifications to clients",
+    "Client portal with subscription management & EOD P&L"
+  ]
+}

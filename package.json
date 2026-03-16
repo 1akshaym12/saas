@@ -1,0 +1,13 @@
+{
+    "name": "tradesync-saas",
+    "version": "1.0.0",
+    "description": "TradeSync SaaS — High-speed automated trade execution infrastructure",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2"
+    }
+}

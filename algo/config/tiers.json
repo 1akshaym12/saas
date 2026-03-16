@@ -1,0 +1,160 @@
+{
+    "systemType": "algo",
+    "description": "Algorithmic Trading System — 1 Automated Rule → Auto Execution across all client accounts",
+    "currency": "INR",
+    "setupCosts": {
+        "simple": {
+            "label": "Simple Strategy",
+            "cost": 65000,
+            "description": "Basic algorithmic strategy deployment"
+        },
+        "medium": {
+            "label": "Medium Strategy",
+            "cost": 85000,
+            "description": "Intermediate complexity strategy with multiple conditions"
+        },
+        "complex": {
+            "label": "Complex Strategy",
+            "cost": 115000,
+            "description": "Advanced multi-leg strategy with dynamic parameters"
+        }
+    },
+    "tiers": [
+        {
+            "tierId": 1,
+            "name": "Tier 1 — Starter",
+            "maxSeats": 20,
+            "billingRule": "strict_fixed",
+            "billingDescription": "Strict Fixed. Full payment required for 20 seats, even if seats are empty.",
+            "minimumBillableSeats": 20,
+            "strategies": {
+                "simple": {
+                    "perHeadCharge": 1200,
+                    "guaranteedMinimumMonthlyPayment": 24000
+                },
+                "medium": {
+                    "perHeadCharge": 1400,
+                    "guaranteedMinimumMonthlyPayment": 28000
+                },
+                "complex": {
+                    "perHeadCharge": 1600,
+                    "guaranteedMinimumMonthlyPayment": 32000
+                }
+            },
+            "idealFor": "New advisors deploying their first algorithmic strategy"
+        },
+        {
+            "tierId": 2,
+            "name": "Tier 2 — Growth",
+            "maxSeats": 50,
+            "billingRule": "strict_fixed",
+            "billingDescription": "Strict Fixed. Full payment required for 50 seats, even if seats are empty.",
+            "minimumBillableSeats": 50,
+            "strategies": {
+                "simple": {
+                    "perHeadCharge": 1000,
+                    "guaranteedMinimumMonthlyPayment": 50000
+                },
+                "medium": {
+                    "perHeadCharge": 1150,
+                    "guaranteedMinimumMonthlyPayment": 57500
+                },
+                "complex": {
+                    "perHeadCharge": 1300,
+                    "guaranteedMinimumMonthlyPayment": 65000
+                }
+            },
+            "idealFor": "Growing advisors scaling their algo subscriber base"
+        },
+        {
+            "tierId": 3,
+            "name": "Tier 3 — Professional",
+            "maxSeats": 75,
+            "billingRule": "flexible_minimum",
+            "billingDescription": "Flexible Minimum. Minimum billing is for 69 seats. Pays actuals from 70 to 75.",
+            "minimumBillableSeats": 69,
+            "strategies": {
+                "simple": {
+                    "perHeadCharge": 800,
+                    "guaranteedMinimumMonthlyPayment": 55200
+                },
+                "medium": {
+                    "perHeadCharge": 950,
+                    "guaranteedMinimumMonthlyPayment": 65550
+                },
+                "complex": {
+                    "perHeadCharge": 1100,
+                    "guaranteedMinimumMonthlyPayment": 75900
+                }
+            },
+            "idealFor": "Established advisors with proven algo track record"
+        },
+        {
+            "tierId": 4,
+            "name": "Tier 4 — Enterprise",
+            "maxSeats": null,
+            "maxSeatsLabel": "100+",
+            "billingRule": "flexible_minimum",
+            "billingDescription": "Flexible Minimum. Minimum billing is for 90 seats. Pays actuals for 91+.",
+            "minimumBillableSeats": 90,
+            "strategies": {
+                "simple": {
+                    "perHeadCharge": 650,
+                    "guaranteedMinimumMonthlyPayment": 58500
+                },
+                "medium": {
+                    "perHeadCharge": 800,
+                    "guaranteedMinimumMonthlyPayment": 72000
+                },
+                "complex": {
+                    "perHeadCharge": 950,
+                    "guaranteedMinimumMonthlyPayment": 85500
+                }
+            },
+            "idealFor": "Large-scale advisors running algo strategies for 100+ subscribers"
+        }
+    ],
+    "addOns": {
+        "hybrid": {
+            "label": "Hybrid Model (Algo + Manual Override)",
+            "setupCostAdditional": 10000,
+            "perHeadAdditional": 50,
+            "description": "Adds manual override capability to your algo system. You can manually intervene, close positions early, or place discretionary trades across all client accounts."
+        },
+        "extraRule": {
+            "label": "Extra Rule Integration",
+            "setupDiscount": 0.65,
+            "setupDiscountLabel": "65% OFF",
+            "description": "Add a new automated rule to an existing system at 65% OFF the original strategy deployment fee. A new seat subscription block must be purchased for the new rule.",
+            "subscriptionRule": "A new seat subscription block must be purchased based on the expected client volume assigned to the new rule."
+        }
+    },
+    "billingRules": {
+        "strict_fixed": {
+            "description": "Advisor pays for the full tier capacity regardless of how many seats are occupied.",
+            "formula": "monthlyCharge = minimumBillableSeats × perHeadCharge"
+        },
+        "flexible_minimum": {
+            "description": "Advisor pays a guaranteed minimum. If occupied seats exceed the minimum, they pay per actual head.",
+            "formula": "monthlyCharge = max(minimumBillableSeats, actualOccupiedSeats) × perHeadCharge"
+        }
+    },
+    "billingCycle": "monthly",
+    "features": [
+        "Automated strategy execution (black-box, IP protected)",
+        "Mirror execution across all linked client accounts",
+        "White-label website with custom domain",
+        "Direct-to-bank payments (100% revenue to advisor, zero commission)",
+        "Dynamic subscription pricing control",
+        "Master admin panel for subscriber management",
+        "Secure minimum-access credential handling",
+        "Live P&L dashboard for all subscribers",
+        "Comprehensive order tracking & status",
+        "CSV trade document generation & download",
+        "Email trade trigger notifications to clients",
+        "Client portal with subscription management & EOD P&L",
+        "Strategy remains fully secret (blind execution for clients)",
+        "Hybrid override capability (add-on)",
+        "Extra rule integration at 65% discount (add-on)"
+    ]
+}
